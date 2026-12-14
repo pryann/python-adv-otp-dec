@@ -16,7 +16,7 @@ def apply(nums, fn):
     #     atomic_result = fn(n)
     #     results.append(atomic_result)
     # return results
-    return []
+    return [fn(n) for n in nums]
 
 
 print(apply([1, 2, 3, 4, 5], lambda x: x**2))
