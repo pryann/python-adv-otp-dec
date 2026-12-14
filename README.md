@@ -30,6 +30,14 @@ VSCode extensionök:
 - code runner
 - material  design icon theme
 
+VSCODE bellítások:
+- eol:  \n
+- format on save:  on
+python:
+- autoImportCompletions: on
+code runner:
+- clear previus output: on
+- show execution message: off
 
 Inicializálás már meglévő projekt esetében:
 uv init --bare
