@@ -1,7 +1,7 @@
 from functools import reduce
 
 
-nums = list(range(1, 100))
+nums = list(range(1, 10))
 doubled_list = list(map(lambda x: x * 2, nums))
 #  simple situations: use comprehension
 doubled_list = [i**2 for i in nums]
@@ -21,5 +21,7 @@ print(sum(nums))
 #  fmt:  off
 result = reduce(
   lambda a, b : a*b,
-  (map(lambda a: a*3,  filter(lambda  a: a > 10, nums)))
+  (map(lambda a: a*3,  filter(lambda  a: a > 10, nums))),
+  0
 )
+print(result)
