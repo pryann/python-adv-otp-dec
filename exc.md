@@ -83,6 +83,37 @@ Három rövid feladat a modul gyakorlásához.
 
 **Ellenőrzés:** A végső érték `2000`. Mutasd meg, melyik kódrészlet a kritikus szakasz, és mondd el, miért ugyanazt a zárat használja mindkét szál.
 
+# 06. Párhuzamos programozás – multiprocessing – gyakorló feladatok
+
+Három rövid feladat a modul gyakorlásához.
+
+Windows alatt külön `.py` fájlokból futtasd a megoldásokat. A munkafüggvényeket modul szinten definiáld, a folyamatokat indító kód pedig az `if __name__ == "__main__":` blokkba kerüljön.
+
+### 1. Két külön folyamat (5–10 perc)
+
+**Cél:** Folyamatok indítása és befejezésük megvárása.
+
+**Feladat:** Írj `worker(name)` függvényt, amely kiírja: `<név> kész`. Hozz létre két `multiprocessing.Process` példányt `A` és `B` argumentummal. Előbb indítsd el mindkettőt, majd mindkettőn hívd meg a `join()` metódust. Ezután a főfolyamat írja ki: `Vége`.
+
+**Ellenőrzés:** Az `A kész` és a `B kész` egyszer-egyszer jelenik meg, tetszőleges sorrendben. A `Vége` csak mindkét folyamat befejezése után jelenik meg.
+
+### 2. Négyzetek folyamattal (5–10 perc)
+
+**Cél:** Adatok feldolgozása a `multiprocessing.Pool.map()` segítségével.
+
+**Feladat:** Írj `square(number)` függvényt. Egy két munkafolyamatot használó poollal számítsd ki az `[1, 2, 3, 4]` elemeinek négyzetét. A poolt `with` blokkban kezeld, az eredménylistát a főfolyamat írja ki.
+
+**Ellenőrzés:** Az eredmény `[1, 4, 9, 16]`, az eredeti bemenet sorrendjében. Ennél a kis feladatnál a gyorsulás nem elvárás.
+
+### 3. Befejeződő munkák eredménye (5–10 perc)
+
+**Cél:** Eredmények átvétele `Future` objektumokból.
+
+**Feladat:** Írj `cube(number)` függvényt. Egy `with` blokkban kezelt `ProcessPoolExecutor` segítségével, külön `submit()` hívásokkal indítsd el a `2`, `3` és `4` köbének kiszámítását. Az `as_completed()` által visszaadott future-ök eredményét gyűjtsd listába a `result()` metódussal, majd rendezetten írd ki.
+
+**Ellenőrzés:** A rendezett lista `[8, 27, 64]`. A munkák befejezési sorrendjére ne építs.
+
+
 # 05. Párhuzamos programozás – asyncio – gyakorló feladatok
 
 Három rövid feladat a modul gyakorlásához.
