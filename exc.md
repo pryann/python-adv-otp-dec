@@ -53,3 +53,60 @@ Három rövid feladat a modul gyakorlásához.
 **Feladat:** Írj `log_call` dekorátort, amely a becsomagolt függvény hívása előtt kiírja: `Hívás`. A wrapper továbbítsa a pozicionális és nevesített argumentumokat, majd adja vissza a függvény eredményét. Dekorálj vele egy `add(a, b)` összeadó függvényt, és írd ki az `add(2, b=3)` eredményét.
 
 **Ellenőrzés:** Először `Hívás`, majd `5` jelenik meg. Az összeadás visszatérési értéke `5`, nem `None`.
+
+
+# 04. Párhuzamos programozás – szálak – gyakorló feladatok
+
+Három rövid feladat a modul gyakorlásához.
+
+### 1. Várd meg mindkét szálat! (5–10 perc)
+
+**Cél:** Szálak indítása és bevárása `join` segítségével.
+
+**Feladat:** Írj `task(name)` függvényt, amely `0.1` másodperc várakozás után kiírja a nevét. Indíts két `Thread` példányt `"A"` és `"B"` névvel. Mindkettőt indítsd el, mielőtt várakozni kezdenél rájuk. A főprogram csak mindkét szál befejezése után írja ki: `Kész`.
+
+**Ellenőrzés:** `A` és `B` egyaránt egyszer jelenik meg, tetszőleges sorrendben. A `Kész` mindig az utolsó sor.
+
+### 2. Eredmények a szálkészletből (5–10 perc)
+
+**Cél:** Egy `Future` eredményének lekérése.
+
+**Feladat:** Készíts `square(number)` függvényt, amely visszaadja a szám négyzetét. Egy `ThreadPoolExecutor(max_workers=2)` segítségével, `submit` hívásokkal dolgozd fel a `[2, 3, 4]` számokat. A kapott Future objektumokat tárold listában, majd a beküldés sorrendjében kérd le a `result()` értékeiket.
+
+**Ellenőrzés:** Az összegyűjtött lista `[4, 9, 16]`. Az eredmények sorrendjét a lekérés sorrendje biztosítja, a feladatok befejezési sorrendjétől függetlenül.
+
+### 3. Közös számláló zárolással (5–10 perc)
+
+**Cél:** Közös adat módosításának védelme `Lock` segítségével.
+
+**Feladat:** Indíts két szálat, amelyek ugyanazt a kezdetben `0` értékű számlálót növelik, fejenként ezerszer. Egyetlen közös `Lock` objektumot használj, és minden növelést `with lock:` blokkon belül végezz. A főprogram várja meg mindkét szálat, majd írja ki a számlálót.
+
+**Ellenőrzés:** A végső érték `2000`. Mutasd meg, melyik kódrészlet a kritikus szakasz, és mondd el, miért ugyanazt a zárat használja mindkét szál.
+
+# 05. Párhuzamos programozás – asyncio – gyakorló feladatok
+
+Három rövid feladat a modul gyakorlásához.
+
+### 1. Késleltetett köszönés (5–10 perc)
+
+**Cél:** Korutin meghívása és az eredmény megvárása az `await` használatával.
+
+**Feladat:** Írj `greet(name)` aszinkron függvényt, amely `asyncio.sleep(0.2)` segítségével vár, majd visszaad egy köszönést. Egy aszinkron `main()` függvényben várd meg a `greet("Anna")` eredményét, és írd ki. A programot `asyncio.run()` indítsa.
+
+**Ellenőrzés:** A kimenet `Szia, Anna!`. A köszönést a függvény visszaadja, a `main()` írja ki.
+
+### 2. Két feladat elindítása (5–10 perc)
+
+**Cél:** Feladatok ütemezése az `asyncio.create_task()` használatával.
+
+**Feladat:** Írj `work(name)` korutint: írja ki a nevet és az `indul` szót, várjon `asyncio.sleep(0.2)` segítségével, majd írja ki a nevet és a `kész` szót. A `main()` hozzon létre két taskot `A` és `B` névvel, mielőtt bármelyiket megvárná. Várja meg mindkettőt, végül írja ki: `Minden kész`.
+
+**Ellenőrzés:** Mindkét indulás megjelenik az első befejezés előtt; a `Minden kész` az utolsó sor. Az A és B közötti pontos sorrend nem követelmény.
+
+### 3. Eredmények összegyűjtése (5–10 perc)
+
+**Cél:** Több korutin eredményének összegyűjtése az `asyncio.gather()` használatával.
+
+**Feladat:** Írj `double(number)` korutint, amely rövid aszinkron várakozás után visszaadja a kapott szám kétszeresét. A `[3, 1, 2]` elemeiből készíts korutinokat, majd egyetlen `gather()` hívással várd meg őket. Írd ki az összegyűjtött eredménylistát.
+
+**Ellenőrzés:** Az eredmény `[6, 2, 4]`: a lista a `gather()` számára átadott korutinok sorrendjét követi.
